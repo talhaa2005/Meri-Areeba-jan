@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html>```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little World Created Just For Areeba ❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Dancing Script & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'romantic': ['"Dancing Script"', 'cursive'],
+                        'display': ['"Pacifico"', 'cursive'],
+                        'sans': ['"Quicksand"', 'sans-serif'],
+                    },
+                    colors: {
+                        'pastel-pink': '#ffd6e0',
+                        'soft-rose': '#ffacc5',
+                        'deep-rose': '#e65c8a',
+                        'cream-paper': '#fff9fb',
+                        'rose-gold': '#d48c9e',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Notebook Graph-Paper Grid Background */
+        body {
+            background-color: #fff5f8;
+            background-image: 
+                linear-gradient(to right, rgba(255, 172, 197, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 172, 197, 0.25) 1px, transparent 1px);
+            background-size: 24px 24px;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            color: #5c3a46;
+        }
+
+        /* Floating Hearts Animation */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.6) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.7;
+            }
+            80% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.2) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+        }
+
+        /* Star Frame Clip Path & Styling */
+        .star-frame {
+            clip-path: polygon(
+                50% 0%, 63% 32%, 98% 35%, 71% 57%, 
+                79% 91%, 50% 72%, 21% 91%, 29% 57%, 
+                2% 35%, 37% 32%
+            );
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .star-frame-wrapper {
+            filter: drop-shadow(0 8px 14px rgba(230, 92, 138, 0.25));
+            transition: transform 0.3s ease;
+        }
+        .star-frame-wrapper:hover {
+            transform: scale(1.06) rotate(3deg);
+        }
+
+        /* Shake Animation for Wrong Code */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.45s ease-in-out;
+        }
+
+        /* Gift Card Flip / Reveal */
+        .gift-card-inner {
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .gift-card.flipped .gift-card-inner {
+            transform: rotateY(180deg);
+        }
+        .gift-front, .gift-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .gift-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Vinyl Record Spinning & Tonearm */
+        @keyframes spinVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .vinyl-spinning {
+            animation: spinVinyl 5s linear infinite;
+        }
+        .vinyl-paused {
+            animation: spinVinyl 5s linear infinite;
+            animation-play-state: paused;
+        }
+        .tonearm {
+            transform-origin: 80% 18%;
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform: rotate(-28deg);
+        }
+        .tonearm.playing {
+            transform: rotate(2deg);
+        }
+
+        /* Interactive Envelope Animation */
+        .envelope-flap {
+            transform-origin: top center;
+            transition: transform 0.6s ease-in-out, z-index 0.2s;
+        }
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .letter-sheet {
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+        }
+
+        /* Lined Notebook Paper Effect for Love Letter */
+        .lined-paper {
+            background-color: #fffbfc;
+            background-image: repeating-linear-gradient(
+                transparent,
+                transparent 31px,
+                rgba(255, 172, 197, 0.35) 31px,
+                rgba(255, 172, 197, 0.35) 32px
+            );
+            line-height: 32px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff5f8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ffacc5;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-pink-200 selection:text-pink-900">
+
+    <!-- Floating Ambient Hearts Container -->
+    <div id="floating-hearts-bg" aria-hidden="true"></div>
+
+    <!-- Heart Confetti Canvas (Triggers on Unlock & Special Actions) -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- =====================================================================
+         VIEW 1: SECRET CODE LOCK SCREEN
+    ====================================================================== -->
+    <main id="lock-screen" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-10 transition-all duration-700">
+        
+        <!-- Top Notebook Tape Badge -->
+        <div class="bg-white/90 backdrop-blur-sm border-2 border-pink-200 px-5 py-1.5 rounded-full shadow-sm mb-4 flex items-center gap-2">
+            <span class="text-pink-500 text-sm">✨</span>
+            <span class="text-xs font-bold tracking-widest uppercase text-pink-500">Private Love Space</span>
+            <span class="text-pink-500 text-sm">✨</span>
+        </div>
+
+        <!-- Main Title -->
+        <h1 class="font-romantic text-4xl sm:text-5xl md:text-6xl font-bold text-center text-[#d94e7c] drop-shadow-sm mb-2">
+            A little world created just for us
+        </h1>
+        <p class="text-base sm:text-lg font-semibold text-pink-700/80 text-center mb-8">
+            A special surprise for <span class="text-[#d94e7c] font-bold underline decoration-wavy decoration-pink-300">Areeba</span> ❤️
+        </p>
+
+        <!-- Main Lock Card Container -->
+        <div class="w-full max-w-4xl bg-white/85 backdrop-blur-md border-2 border-pink-200 rounded-3xl shadow-xl p-6 sm:p-10 flex flex-col md:flex-row items-center gap-8 relative">
+            
+            <!-- Decorative Corner Hearts -->
+            <span class="absolute top-4 left-5 text-pink-300 text-xl select-none">♡</span>
+            <span class="absolute top-4 right-5 text-pink-300 text-xl select-none">♡</span>
+            <span class="absolute bottom-4 left-5 text-pink-300 text-xl select-none">♡</span>
+            <span class="absolute bottom-4 right-5 text-pink-300 text-xl select-none">♡</span>
+
+            <!-- Left Column: Cute Star-Shaped Photo Frames -->
+            <div class="w-full md:w-1/2 flex flex-col items-center justify-center">
+                <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+                    
+                    <!-- Star Frame 1 (Top Left) -->
+                    <div class="star-frame-wrapper absolute top-0 left-2 w-40 h-40 sm:w-44 sm:h-44 cursor-pointer" onclick="document.getElementById('photo-upload-1').click()" title="Tap to add your photo">
+                        <div class="w-full h-full bg-gradient-to-br from-pink-300 to-rose-400 p-1.5 star-frame">
+                            <div id="star-photo-1" class="w-full h-full bg-pink-50 star-frame flex flex-col items-center justify-center overflow-hidden relative">
+                                <!-- Cute Romantic Couple/Bear SVG Illustration -->
+                                <svg viewBox="0 0 120 120" class="w-24 h-24">
+                                    <circle cx="60" cy="60" r="50" fill="#ffe4ec"/>
+                                    <!-- Cute Bunny/Bear Ears -->
+                                    <circle cx="42" cy="36" r="10" fill="#f8a5c2"/>
+                                    <circle cx="78" cy="36" r="10" fill="#f8a5c2"/>
+                                    <circle cx="60" cy="62" r="24" fill="#fff0f5"/>
+                                    <!-- Eyes & Blush -->
+                                    <circle cx="52" cy="58" r="2.5" fill="#5c3a46"/>
+                                    <circle cx="68" cy="58" r="2.5" fill="#5c3a46"/>
+                                    <ellipse cx="47" cy="64" rx="4" ry="2.5" fill="#ff8fab" opacity="0.6"/>
+                                    <ellipse cx="73" cy="64" rx="4" ry="2.5" fill="#ff8fab" opacity="0.6"/>
+                                    <path d="M56 65 Q60 69 64 65" stroke="#5c3a46" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                    <!-- Floating Heart -->
+                                    <path d="M60 32 C56 26, 48 28, 48 34 C48 40, 60 46, 60 46 C60 46, 72 40, 72 34 C72 28, 64 26, 60 32 Z" fill="#ff4d79"/>
+                                </svg>
+                                <span class="text-[10px] font-bold text-pink-500 -mt-1">Us ❤️</span>
+                            </div>
+                        </div>
+                        <input type="file" id="photo-upload-1" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'star-photo-1')">
+                    </div>
+
+                    <!-- Star Frame 2 (Bottom Right) -->
+                    <div class="star-frame-wrapper absolute bottom-0 right-2 w-40 h-40 sm:w-44 sm:h-44 cursor-pointer" onclick="document.getElementById('photo-upload-2').click()" title="Tap to add Areeba's photo">
+                        <div class="w-full h-full bg-gradient-to-br from-rose-300 to-pink-400 p-1.5 star-frame">
+                            <div id="star-photo-2" class="w-full h-full bg-rose-50 star-frame flex flex-col items-center justify-center overflow-hidden relative">
+                                <!-- Cute Rose & Heart SVG Illustration -->
+                                <svg viewBox="0 0 120 120" class="w-24 h-24">
+                                    <circle cx="60" cy="60" r="50" fill="#ffeaf0"/>
+                                    <path d="M60 88 C60 88, 30 68, 30 48 C30 36, 42 30, 52 36 C56 38, 60 43, 60 43 C60 43, 64 38, 68 36 C78 30, 90 36, 90 48 C90 68, 60 88, 60 88 Z" fill="#ff7597"/>
+                                    <circle cx="50" cy="52" r="3" fill="#ffffff" opacity="0.7"/>
+                                    <text x="60" y="64" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold" font-family="Quicksand">Areeba</text>
+                                </svg>
+                                <span class="text-[10px] font-bold text-rose-500 -mt-1">My Love 🌸</span>
+                            </div>
+                        </div>
+                        <input type="file" id="photo-upload-2" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'star-photo-2')">
+                    </div>
+
+                </div>
+                <p class="text-xs text-pink-500/80 mt-3 font-medium">
+                    📸 Tip: Tap either star frame to add your own photos!
+                </p>
+            </div>
+
+            <!-- Right Column: Secret Code Form -->
+            <div class="w-full md:w-1/2 flex flex-col items-center text-center bg-pink-50/80 border border-pink-200 rounded-2xl p-6 sm:p-8 shadow-inner">
+                <div class="w-14 h-14 rounded-full bg-pink-200/70 flex items-center justify-center text-2xl mb-3 shadow-sm">
+                    🔐
+                </div>
+                <h2 class="font-romantic text-3xl sm:text-4xl font-bold text-[#d94e7c] mb-1">
+                    Enter Our Secret Code
+                </h2>
+                <p class="text-xs sm:text-sm text-pink-700/80 mb-5">
+                    Only the one who holds my heart can unlock this page
+                </p>
+
+                <!-- Code Input Box -->
+                <div id="code-input-wrapper" class="w-full max-w-xs mb-4">
+                    <input 
+                        type="text" 
+                        id="secret-code-input" 
+                        placeholder="Type secret code..." 
+                        autocomplete="off"
+                        class="w-full text-center text-lg font-bold tracking-widest uppercase py-3 px-4 rounded-2xl bg-white border-2 border-pink-300 text-pink-700 placeholder-pink-300 focus:outline-none focus:border-pink-500 focus:ring-4 focus:ring-pink-200/60 transition-all"
+                    />
+                </div>
+
+                <!-- Error Feedback Message (Replaces alert) -->
+                <p id="code-error-msg" class="text-xs font-bold text-rose-600 h-5 mb-2 opacity-0 transition-opacity duration-300">
+                    Oops! That's not our secret code, try again my love 💕
+                </p>
+
+                <!-- Unlock Button -->
+                <button 
+                    onclick="verifySecretCode()" 
+                    class="w-full max-w-xs py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#ff7597] to-[#e65c8a] hover:from-[#ff5c85] hover:to-[#d94878] text-white font-bold text-base shadow-lg shadow-pink-300/60 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <span>Unlock My Heart</span>
+                    <span>💖</span>
+                </button>
+
+                <!-- Hint Pill -->
+                <div class="mt-5 px-4 py-1.5 rounded-full bg-white/90 border border-pink-200 text-xs font-semibold text-pink-600">
+                    Hint: Try <span class="font-bold text-[#d94e7c]">'AREEBA'</span> or <span class="font-bold text-[#d94e7c]">'143'</span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         VIEW 2: UNLOCKED SURPRISE WORLD
+    ====================================================================== -->
+    <div id="unlocked-world" class="hidden relative z-10 max-w-5xl mx-auto px-4 py-10 sm:py-14 space-y-16 opacity-0 transition-opacity duration-1000">
+
+        <!-- Top Welcome Banner -->
+        <header class="text-center space-y-2">
+            <div class="inline-flex items-center gap-2 bg-white/90 border border-pink-200 px-4 py-1 rounded-full shadow-sm text-xs font-bold text-pink-500 uppercase tracking-widest">
+                <span>Unlocked With Love</span>
+                <span>🎀</span>
+            </div>
+            <h1 class="font-romantic text-4xl sm:text-6xl font-bold text-[#d94e7c]">
+                Welcome to Our Little World, Areeba
+            </h1>
+            <p class="text-sm sm:text-base text-pink-700/80 max-w-xl mx-auto font-medium">
+                Every corner of this page was made with love just to bring a smile to your gorgeous face today and always.
+            </p>
+        </header>
+
+        <!-- =================================================================
+             SECTION 1: UNLOCKED SURPRISES (3 Interactive Gift Box Cards)
+        ================================================================== -->
+        <section class="bg-white/85 backdrop-blur-md border-2 border-pink-200 rounded-3xl p-6 sm:p-10 shadow-xl">
+            <div class="text-center mb-8">
+                <h2 class="text-xl sm:text-2xl font-extrabold tracking-wide text-[#d94e7c] uppercase">
+                    YOU UNLOCKED SURPRISES
+                </h2>
+                <p class="text-sm text-pink-600/80 font-semibold mt-1">
+                    Tap any gift card below for a sweet surprise ✨
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Gift Box 1 -->
+                <div class="gift-card h-64 cursor-pointer perspective-1000" onclick="toggleGiftCard(this)">
+                    <div class="gift-card-inner relative w-full h-full">
+                        <!-- Front of Card (Gift Box) -->
+                        <div class="gift-front absolute inset-0 rounded-2xl bg-gradient-to-b from-pink-100 to-pink-200/70 border-2 border-pink-300 p-6 flex flex-col items-center justify-center shadow-md hover:shadow-lg transition-shadow">
+                            <!-- Cute SVG Gift Box -->
+                            <svg viewBox="0 0 100 100" class="w-24 h-24 mb-3 drop-shadow-sm">
+                                <rect x="20" y="42" width="60" height="45" rx="8" fill="#ff8fab"/>
+                                <rect x="15" y="30" width="70" height="15" rx="6" fill="#ff5c8a"/>
+                                <rect x="44" y="30" width="12" height="57" fill="#fff0f5"/>
+                                <path d="M50 30 C35 12, 22 25, 42 30 Z" fill="#fff0f5"/>
+                                <path d="M50 30 C65 12, 78 25, 58 30 Z" fill="#fff0f5"/>
+                            </svg>
+                            <span class="font-bold text-pink-700 text-base">Surprise #1</span>
+                            <span class="text-xs text-pink-500 mt-1 font-semibold">Tap to unwrap 🎁</span>
+                        </div>
+                        <!-- Back of Card (Romantic Message) -->
+                        <div class="gift-back absolute inset-0 rounded-2xl bg-white border-2 border-pink-300 p-6 flex flex-col items-center justify-center text-center shadow-md">
+                            <span class="text-3xl mb-2">🌸</span>
+                            <h3 class="font-romantic text-2xl font-bold text-[#d94e7c] mb-2">
+                                You make my heart bloom 🌸
+                            </h3>
+                            <p class="text-sm text-pink-800/90 font-medium leading-relaxed">
+                                "Every single day with you feels like spring, Areeba."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gift Box 2 -->
+                <div class="gift-card h-64 cursor-pointer perspective-1000" onclick="toggleGiftCard(this)">
+                    <div class="gift-card-inner relative w-full h-full">
+                        <!-- Front of Card -->
+                        <div class="gift-front absolute inset-0 rounded-2xl bg-gradient-to-b from-rose-100 to-pink-200/80 border-2 border-pink-300 p-6 flex flex-col items-center justify-center shadow-md hover:shadow-lg transition-shadow">
+                            <svg viewBox="0 0 100 100" class="w-24 h-24 mb-3 drop-shadow-sm">
+                                <rect x="20" y="42" width="60" height="45" rx="8" fill="#fb6f92"/>
+                                <rect x="15" y="30" width="70" height="15" rx="6" fill="#e63968"/>
+                                <rect x="44" y="30" width="12" height="57" fill="#ffe5ec"/>
+                                <path d="M50 30 C35 12, 22 25, 42 30 Z" fill="#ffe5ec"/>
+                 
